@@ -1,0 +1,80 @@
+# Advent of Code 2026
+
+My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written in Python 3 (stdlib only, no dependencies).
+
+## Progress
+
+| Day | Part 1 | Part 2 |
+|-----|--------|--------|
+| [01](01/solution.py) | ⭐ Count occurrences, heap the most frequent, multiply top three | ⭐ Same, but heap the least frequent |
+
+## Layout
+
+```
+.
+├── README.md
+├── .gitignore
+└── 01/
+    ├── solution.py   # solve(data, part) for both parts
+    ├── sample.txt    # example input from the puzzle
+    └── input.txt     # my personal puzzle input (git-ignored)
+```
+
+Each day lives in a zero-padded folder (`01`, `02`, ...) with the same three files.
+
+## Running
+
+Requires Python 3.
+
+```bash
+cd 01
+python3 solution.py [sample|input] [1|2]
+```
+
+Both arguments are optional and default to `sample` and part `1`.
+
+```bash
+python3 solution.py              # part 1 on sample.txt
+python3 solution.py sample 2     # part 2 on sample.txt
+python3 solution.py input 1      # part 1 on input.txt
+python3 solution.py input 2      # part 2 on input.txt
+```
+
+Output looks like `Part 1 (sample): 186276`.
+
+### Puzzle inputs
+
+AoC asks people not to publish their inputs, so `input.txt` is git-ignored.
+To run a day on your own input, save it from `https://adventofcode.com/2026/day/<n>/input` into that day's folder as `input.txt`.
+
+## Adding a new day
+
+Days are scaffolded with my [`aoc`](https://github.com/MaxIvanyshen/AoC_Cli_Bash) helper script:
+
+```bash
+aoc day 2     # creates 02/ with solution.py, sample.txt, input.txt
+cd 02
+```
+
+Then paste the example into `sample.txt`, the puzzle input into `input.txt`, fill in `solve()`, and run it as above.
+
+## Git hook (README auto-update)
+
+A `pre-commit` hook in `.githooks/` runs `make readme` whenever a `NN/solution.py` is staged. That calls an AI agent with the [`aoc-readme`](.claude/skills/aoc-readme/SKILL.md) skill to refresh the progress table (including each part's approach), and stages `README.md` into the same commit.
+
+```bash
+git config core.hooksPath .githooks   # one-time setup per clone
+SKIP_README=1 git commit ...          # skip the update
+make readme                           # run it manually
+```
+
+Choose the agent and model in `local.mk` (git-ignored, optional):
+
+```make
+AGENT = claude        # claude (default) or pi
+CLAUDE_MODEL = sonnet # default: sonnet
+PI_PROVIDER =         # e.g. anthropic (needs PI_MODEL)
+PI_MODEL =            # default: pi's own default
+```
+
+If the agent is missing or fails, the commit still goes through.

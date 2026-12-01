@@ -1,0 +1,10 @@
+#!/bin/sh
+# Refresh the README progress table (via `make readme`) when a solution.py is staged.
+# Agent/model are set in local.mk. Skip with: SKIP_README=1 git commit ...
+[ -n "$SKIP_README" ] && exit 0
+git diff --cached --name-only | grep -q '^[0-9][0-9]/solution\.py$' || exit 0
+
+echo "pre-commit: updating README.md..."
+make -s readme || echo "pre-commit: README update failed, committing anyway"
+
+git add README.md
