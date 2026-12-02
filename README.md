@@ -7,6 +7,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 | Day | Part 1 | Part 2 |
 |-----|--------|--------|
 | [01](01/solution.py) | ⭐ Count occurrences, heap the most frequent, multiply top three | ⭐ Same, but heap the least frequent |
+| [02](02/solution.py) | ⭐ Walk steps in order, add current value, wrap index mod 6, refresh values by distance | ⭐ Count steps, replay in reverse color order until all counts are used |
 
 ## Layout
 
@@ -14,7 +15,11 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 .
 ├── README.md
 ├── .gitignore
-└── 01/
+├── 01/
+│   ├── solution.py   # solve(data, part) for both parts
+│   ├── sample.txt    # example input from the puzzle
+│   └── input.txt     # my personal puzzle input (git-ignored)
+└── 02/
     ├── solution.py   # solve(data, part) for both parts
     ├── sample.txt    # example input from the puzzle
     └── input.txt     # my personal puzzle input (git-ignored)
