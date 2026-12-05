@@ -45,25 +45,28 @@ def apply_command(curr, command):
             return new, len(new) > 4
     return curr, False
 
-seen = set()
+seenp1 = set()
+seenp2 = set()
 
 def dfs(curr, commands, step, part=1):
-    s = set([curr])
     if part == 1 and step == 3:
-        return s
+        return
     for command in commands:
         new_curr, overflow = apply_command(curr, command)
-        if part == 2:
-            if overflow or new_curr in seen:
+        if part == 1:
+            if (new_curr, step+1) in seenp1:
                 continue
-            seen.add(new_curr)
-        new_set = dfs(new_curr, commands, step + 1, part)
-        s = s.union(new_set)
-    return s
+            seenp1.add((new_curr, step+1))
+        else:
+            if overflow or new_curr in seenp2:
+                continue
+            seenp2.add(new_curr)
+        dfs(new_curr, commands, step + 1, part)
 
 def solve(data, part=1):
     commands = list(command[1:len(command)-1] for command in data.split(" "))
-    values = list(dfs("0", commands, 0, part))
+    dfs("0", commands, 0, part)
+    values = {v for v, _ in seenp1} if part == 1 else seenp2
     return sum(int(v) for v in values)
 
 if __name__ == "__main__":
