@@ -10,6 +10,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 | [02](02/solution.py) | ⭐ Walk steps in order, add current value, wrap index mod 6, refresh values by distance | ⭐ Count steps, replay in reverse color order until all counts are used |
 | [03](03/solution.py) | ⭐ Scan rows for # pairs, check same column pair diff rows down, count squares | ⭐ For each # pair, shift both by row and column diff, check shifted cells |
 | [04](04/solution.py) | ⭐ Smallest step where each residue class holds one symbol, sum per line | ⭐ Same, but on the whole input joined with newlines and w+ removed |
+| [05](05/solution.py) | ⭐ DFS every command sequence three deep, collect reachable strings, sum as ints | ⭐ Same, but DFS until no new string is reachable, skipping seen strings and anything over 4 digits |
 
 ## Layout
 
@@ -29,7 +30,11 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 │   ├── solution.py   # solve(data, part) for both parts
 │   ├── sample.txt    # example input from the puzzle
 │   └── input.txt     # my personal puzzle input (git-ignored)
-└── 04/
+├── 04/
+│   ├── solution.py   # solve(data, part) for both parts
+│   ├── sample.txt    # example input from the puzzle
+│   └── input.txt     # my personal puzzle input (git-ignored)
+└── 05/
     ├── solution.py   # solve(data, part) for both parts
     ├── sample.txt    # example input from the puzzle
     └── input.txt     # my personal puzzle input (git-ignored)
