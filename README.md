@@ -8,7 +8,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 |-----|--------|--------|
 | [01](01/solution.py) | ⭐ Count occurrences, heap the most frequent, multiply top three | ⭐ Same, but heap the least frequent |
 | [02](02/solution.py) | ⭐ Walk steps in order, add current value, wrap index mod 6, refresh values by distance | ⭐ Count steps, replay in reverse color order until all counts are used |
-| [03](03/solution.py) | ⭐ Scan rows for # pairs, check same column pair diff rows down, count squares | ☆ |
+| [03](03/solution.py) | ⭐ Scan rows for # pairs, check same column pair diff rows down, count squares | ⭐ For each # pair, shift both by row and column diff, check shifted cells |
 | [04](04/solution.py) | ⭐ Smallest step where each residue class holds one symbol, sum per line | ⭐ Same, but on the whole input joined with newlines and w+ removed |
 
 ## Layout

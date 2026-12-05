@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import sys
 from collections import deque
+from math import sqrt
 
 def parse_input(filename):
     with open(filename) as f:
@@ -26,7 +27,24 @@ def solve(data, part=1):
                                 ans += 1
         return ans
     else:
-        pass
+        for i in range(r):
+            for j in range(c):
+                if board[i][j] == "#":
+                    for k in range(i+1, len(board)):
+                        for l in range(j, len(board[i])):
+                            if k == i and l == j:
+                                continue
+                            if board[k][l] == "#":
+                                rdiff = k - i
+                                cdiff = l - j
+                                if (i + rdiff < len(board) 
+                                    and j - rdiff >= 0 
+                                    and k + cdiff < len(board)
+                                    and l - rdiff >= 0 
+                                    and board[i+cdiff][j-rdiff] == "#" 
+                                    and board[k+cdiff][l-rdiff] == "#"):
+                                    ans += 1
+        return ans
 
 if __name__ == "__main__":
     input_type = sys.argv[1] if len(sys.argv) > 1 else "sample"
