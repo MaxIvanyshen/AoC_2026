@@ -11,6 +11,8 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 | [03](03/solution.py) | ⭐ Scan rows for # pairs, check same column pair diff rows down, count squares | ⭐ For each # pair, shift both by swapped row/column diffs, test shifted cells are # |
 | [04](04/solution.py) | ⭐ Smallest step where each residue class holds one symbol, sum per line | ⭐ Same as part 1, but on all lines concatenated with w+ removed |
 | [05](05/solution.py) | ⭐ DFS every command sequence three deep, collect reachable strings, sum as ints | ⭐ Same, but DFS until no new string is reachable, skipping seen strings and anything over 4 digits |
+| [06](06/solution.py) | ⭐ Build adjacency map, BFS straight-only moves, pick 4-degree node reaching one terminal | ☆ |
+| [07](07/solution.py) | ☆ | ☆ |
 
 ## Layout
 
@@ -34,7 +36,15 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 │   ├── solution.py   # solve(data, part) for both parts
 │   ├── sample.txt    # example input from the puzzle
 │   └── input.txt     # my personal puzzle input (git-ignored)
-└── 05/
+├── 05/
+│   ├── solution.py   # solve(data, part) for both parts
+│   ├── sample.txt    # example input from the puzzle
+│   └── input.txt     # my personal puzzle input (git-ignored)
+├── 06/
+│   ├── solution.py   # solve(data, part) for both parts
+│   ├── sample.txt    # example input from the puzzle
+│   └── input.txt     # my personal puzzle input (git-ignored)
+└── 07/
     ├── solution.py   # solve(data, part) for both parts
     ├── sample.txt    # example input from the puzzle
     └── input.txt     # my personal puzzle input (git-ignored)
