@@ -13,6 +13,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 | [05](05/solution.py) | ⭐ DFS every command sequence three deep, collect reachable strings, sum as ints | ⭐ Same, but DFS until no new string is reachable, skipping seen strings and anything over 4 digits |
 | [06](06/solution.py) | ⭐ Build adjacency map, BFS straight-only moves, pick 4-degree node reaching one terminal | ☆ |
 | [07](07/solution.py) | ☆ | ☆ |
+| [10](10/solution.py) | ⭐ DFS each @ to S through non-# cells, sum shortest steps | ☆ |
 
 ## Layout
 
@@ -44,7 +45,11 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 │   ├── solution.py   # solve(data, part) for both parts
 │   ├── sample.txt    # example input from the puzzle
 │   └── input.txt     # my personal puzzle input (git-ignored)
-└── 07/
+├── 07/
+│   ├── solution.py   # solve(data, part) for both parts
+│   ├── sample.txt    # example input from the puzzle
+│   └── input.txt     # my personal puzzle input (git-ignored)
+└── 10/
     ├── solution.py   # solve(data, part) for both parts
     ├── sample.txt    # example input from the puzzle
     └── input.txt     # my personal puzzle input (git-ignored)
