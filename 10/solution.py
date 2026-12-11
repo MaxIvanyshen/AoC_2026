@@ -1,39 +1,42 @@
 #!/usr/bin/env python3
 import sys
+import copy
+from collections import deque
+
+#sys.setrecursionlimit(40000)
 
 def parse_input(filename):
     with open(filename) as f:
         return f.read().strip()
 
 DIRS = [
-        (1,0),
         (0,1),
+        (1,0),
         (-1,0),
         (0,-1)
 ]   
 
-def backtrack(board, curr, parent, step=0):
-    i, j = curr
-    if board[i][j] == "S":
-        return step
-    children = []
-    for (rd,cd) in DIRS:
-        if i + rd < 0 and j + cd < 0 and i + rd >= len(board) and j + cd >= len(board[i]):
+def bfs(board, start):
+    q = deque([(start, 0)])
+    seen = set()
+    while q:
+        curr, step = q.pop()
+        if curr in seen:
             continue
-        if board[i+rd][j+cd] == "#":
-            continue
-        if (i+rd,j+cd) == parent:
-            continue
-        children.append(backtrack(board, (i+rd,j+cd), curr, step+1))
+        seen.add(curr)
+        i, j = curr
+        if board[i][j] == "S":
+            return step
+        for (rd, cd) in DIRS: 
+            if i+rd < 0 or j+cd < 0 or i+rd >= len(board) or j+cd >= len(board[0]):
+                continue
+            if board[i+rd][j+cd] == "#":
+                continue
+            q.appendleft(((i+rd,j+cd), step+1))
 
-    return min(children) if children else float('inf')
+    return -1
 
-def backtrack_g2(board, curr, parents, step):
-    # curr is now an array [(i,j),(i1,j1)...]. parents is too
-    return 0
-
-
-def count_board(board):
+def count_board(board, part=1):
     starts = []
     for i in range(len(board)):
         for j in range(len(board[i])):
@@ -43,8 +46,9 @@ def count_board(board):
     ans = 0
     if part == 1:
         for s in starts:
-            ans += backtrack(board, s, None)
-    return ans
+            #ans += backtrack(board, s, None)
+            ans += bfs(board, s)
+        return ans
 
 
 def solve(data, part=1):
@@ -59,13 +63,11 @@ def solve(data, part=1):
     boards.append(board.copy())
 
 
-    if part == 1:
-        ans = 1
-        for board in boards:
-            ans *= count_board(board)
-        return ans
-    else:
-        pass
+    ans = 1
+    for board in boards:
+        ans *= count_board(board, part)
+    return ans
+    #return count_board(boards[0], part)
 
 if __name__ == "__main__":
     input_type = sys.argv[1] if len(sys.argv) > 1 else "sample"

@@ -6,14 +6,14 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), written i
 
 | Day | Part 1 | Part 2 |
 |-----|--------|--------|
-| [01](01/solution.py) | ⭐ Count occurrences, heap the least frequent, multiply three | ⭐ Same, but heap the most frequent |
+| [01](01/solution.py) | ⭐ Count occurrences, heap the most frequent, multiply three | ⭐ Same, but heap the least frequent |
 | [02](02/solution.py) | ⭐ Walk steps in order, add current value, wrap index mod 6, refresh values by distance | ⭐ Count steps, replay in reverse color order until all counts are used |
 | [03](03/solution.py) | ⭐ Scan rows for # pairs, check same column pair diff rows down, count squares | ⭐ For each # pair, shift both by swapped row/column diffs, test shifted cells are # |
 | [04](04/solution.py) | ⭐ Smallest step where each residue class holds one symbol, sum per line | ⭐ Same as part 1, but on all lines concatenated with w+ removed |
 | [05](05/solution.py) | ⭐ DFS every command sequence three deep, collect reachable strings, sum as ints | ⭐ Same, but DFS until no new string is reachable, skipping seen strings and anything over 4 digits |
 | [06](06/solution.py) | ⭐ Build adjacency map, BFS straight-only moves, pick 4-degree node reaching one terminal | ☆ |
-| [07](07/solution.py) | ☆ | ☆ |
-| [10](10/solution.py) | ⭐ DFS each @ to S through non-# cells, sum shortest steps | ☆ |
+| [07](07/solution.py) | ⭐ Substitute position equations per axis, read off SHOVEL coordinates | ⭐ Same substitution, but solve for node X |
+| [10](10/solution.py) | ⭐ DFS each @ to S over non-# cells, add steps, multiply across boards | ☆ |
 
 ## Layout
 
