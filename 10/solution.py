@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import sys
-import copy
 from collections import deque
+import heapq
 
 #sys.setrecursionlimit(40000)
 
@@ -15,6 +15,41 @@ DIRS = [
         (-1,0),
         (0,-1)
 ]   
+
+def part2(board, robots):
+    dist = dict()   
+    for i in range(len(board)):
+        for j in range(len(board[i])):
+            if board[i][j] != "#":
+                dist[(i,j)] = bfs(board, (i,j))
+
+    h = max([dist[robot] for robot in robots])
+    q = [(h, 0, tuple(robots))] # heap - priority queue
+    seen = set()    
+    while q:
+        _, g, currents = heapq.heappop(q)
+        if tuple(currents) in seen:
+            continue
+        seen.add(tuple(currents))
+        end = True
+        for (i,j) in currents:
+            if board[i][j] != "S":
+                end = False
+                break
+        if end:
+            return g
+        for (rd, cd) in DIRS:
+            new_currents = list(currents).copy()
+            for (idx,(i,j)) in enumerate(currents): 
+                if i+rd < 0 or j+cd < 0 or i+rd >= len(board) or j+cd >= len(board[0]):
+                    continue
+                if board[i+rd][j+cd] == "#":
+                    continue
+                new_currents[idx] = (i+rd,j+cd)
+            h = max([dist[robot] for robot in new_currents])
+            heapq.heappush(q, (g+1+h, g+1, tuple(new_currents)))
+    return -1
+
 
 def bfs(board, start):
     q = deque([(start, 0)])
@@ -43,12 +78,12 @@ def count_board(board, part=1):
             if board[i][j] == "@":
                 starts.append((i,j))
 
-    ans = 0
     if part == 1:
+        ans = 0
         for s in starts:
-            #ans += backtrack(board, s, None)
             ans += bfs(board, s)
         return ans
+    return part2(board, starts)
 
 
 def solve(data, part=1):
@@ -62,12 +97,10 @@ def solve(data, part=1):
         board.append(line)
     boards.append(board.copy())
 
-
     ans = 1
     for board in boards:
         ans *= count_board(board, part)
     return ans
-    #return count_board(boards[0], part)
 
 if __name__ == "__main__":
     input_type = sys.argv[1] if len(sys.argv) > 1 else "sample"
